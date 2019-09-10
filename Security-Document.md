@@ -51,6 +51,6 @@ is triggered, account lockout steps)
 ### 4)External Role Associations
 
 # Network security
-###1)Network Exposure
-###2)Communication Security Settings
-###3)Firewall Settings
+### 1)Network Exposure
+### 2)Communication Security Settings
+### 3)Firewall Settings
