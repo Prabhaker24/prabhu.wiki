@@ -13,6 +13,27 @@ is triggered, account lockout steps)
 (users or role which can generate and remove emergency lockout behaviour, description of this behaviour, how tp lock out one or more users etc)
 ## Authentication Types and Setup
 ### 1)Configuring local authentication sources
- 
+(way of configuring the system to authenticate it using local authentication sources.)
+### 2)Configuring Active Directory
+(How to configure the system to use LDAP and/or Active Directory (AD) for authentication)
+### 3)Certificate/Key Based Authentication
+### 4)Multi-factor Authentication
+### 5)Other Authentication Sources
+### 6)Unauthenticated Interfaces
+### 7)Selecting Authentication Sources
+
 ## User and Credential Management
+### 1)Securing Credentials
+### 2)Managing Credentials
+### 3)Password Complexity
+### 4)Pre-Loaded Accounts
+### 5)Default Credentials
+### 6)How To Disable Local Accounts
+
 ## Authentication to external systems
+### 1)Configuring Remote Connections
+### 2)Controlling Access to Remote Systems
+### 3)Remote Component Authentication
+### 4)Credential Security
+
+#Authorization
