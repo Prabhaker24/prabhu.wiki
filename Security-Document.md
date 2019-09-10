@@ -36,7 +36,7 @@ is triggered, account lockout steps)
 ### 3)Remote Component Authentication
 ### 4)Credential Security
 
-#Authorization
+# Authorization
 ## General authorization settings 
 ### 1)Configuring Authorization Rules
 ### 2)Default Authorizations
@@ -50,7 +50,7 @@ is triggered, account lockout steps)
 ### 3)Role Mapping
 ### 4)External Role Associations
 
-#Network security
+# Network security
 ###1)Network Exposure
 ###2)Communication Security Settings
 ###3)Firewall Settings
