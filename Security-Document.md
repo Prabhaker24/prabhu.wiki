@@ -37,3 +37,20 @@ is triggered, account lockout steps)
 ### 4)Credential Security
 
 #Authorization
+## General authorization settings 
+### 1)Configuring Authorization Rules
+### 2)Default Authorizations
+### 3)External Authorization Associations
+### 4)Entitlement Export
+### 5)Actions Not Requiring Authorization
+
+## Role-Based Access Control (RBAC) 
+### 1)Default Roles
+### 2)Configuring Roles
+### 3)Role Mapping
+### 4)External Role Associations
+
+#Network security
+###1)Network Exposure
+###2)Communication Security Settings
+###3)Firewall Settings
