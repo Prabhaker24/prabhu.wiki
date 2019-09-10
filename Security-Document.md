@@ -10,31 +10,46 @@ Login security including the topics of login banners, usually presenting legal d
 (need to tell about failed login behaviour, no. of failed login steps before the exit behaviour 
 is triggered, account lockout steps)
 ### 3)Emergency user lockout
-(users or role which can generate and remove emergency lockout behaviour, description of this behaviour, how tp lock out one or more users etc)
+(users or role which can generate and remove emergency lockout behaviour, description of this behaviour, how to lock out one or more users etc)
 ## Authentication Types and Setup
 ### 1)Configuring local authentication sources
 (way of configuring the system to authenticate it using local authentication sources.)
 ### 2)Configuring Active Directory
 (How to configure the system to use LDAP and/or Active Directory (AD) for authentication)
 ### 3)Certificate/Key Based Authentication
+(options to configure using personal digital certificates, SSh authorized key, client or server authentication using tls)
 ### 4)Multi-factor Authentication
+(Integration with RSA Authentication Manager / SecurID or another token-based authentication system)
 ### 5)Other Authentication Sources
+(Describe any other authentication mechanism’s configuration options, such as for Single Sign On (SSO) configurations)
 ### 6)Unauthenticated Interfaces
+(Describe any interfaces within the product which not require authentication to access (such as online help))
 ### 7)Selecting Authentication Sources
+(Description of the behaviour for selection among different authentication sources (if multiple sources can be configured))
 
 ## User and Credential Management
-### 1)Securing Credentials
-### 2)Managing Credentials
-### 3)Password Complexity
-### 4)Pre-Loaded Accounts
-### 5)Default Credentials
-### 6)How To Disable Local Accounts
+### 1)Pre-Loaded Accounts
+(Describe default/pre-loaded accounts and their purpose within the product or subsystem)
+### 2)Default Credentials
+(Describe default/pre-loaded credentials)
+### 3)How To Disable Local Accounts	
+(Describe how to disable or remove local accounts.)
+### 4)Managing Credentials
+(Describe options for managing credentials within the product.)
+### 5)Securing Credentials
+(Describe settings for security local credentials)
+### 6)Password Complexity
+(Describe customer options for creating password complexity and strength rules, including any limitations.)
 
 ## Authentication to external systems
 ### 1)Configuring Remote Connections
+(How to configure a connection or integration to an external system)
 ### 2)Controlling Access to Remote Systems
+(Access control options for external systems accessing the product or subsystem)
 ### 3)Remote Component Authentication
+(How to provide credentials to use to authenticate to the external system)
 ### 4)Credential Security
+(Options for securing credentials used to connect to remote systems)
 
 # Authorization
 ## General authorization settings 
