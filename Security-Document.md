@@ -229,3 +229,44 @@ pravega-pravega-segmentstore-2                1/1       Running   0          29m
 ### 1)Network Exposure
 ### 2)Communication Security Settings
 ### 3)Firewall Settings
+
+# Data Security
+### 1)Data at Rest Encryption
+### 2)Data in Flight Encryption
+### 3)Data Integrity
+### 4)Data Sanitization
+### 5)Data Storage Security Settings
+### 6)Other Data Security Features
+
+# Cryptography
+1)Cryptographic Configuration Options
+2)Certified Cryptographic Modules
+3)Certificate Management
+4)Regulatory Information
+
+# Auditing and Logging
+1)Logs
+2)Log Management
+3)Log Protection
+4)Logging Format
+5)Alerting
+
+#Physical Security
+1)Physical Interfaces
+2)Physical Security Options
+3)Customer Service Access
+4)Tamper Evidence and Resistance
+5)Statement of Volatility
+
+#Serviceability
+1)Maintenance Aids
+2)Responsible Service Use by Dell
+3)Data Shared with Dell
+4)Security Updates and Patching
+5)Customer Requirements for Updates
+
+#Code/Product Authenticity and Integrity
+1)Code/Product Authenticity and Integrity
+2)Code/Product Verification
+
+    
