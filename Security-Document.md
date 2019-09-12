@@ -238,6 +238,7 @@ pravega-pravega-segmentstore-2                1/1       Running   0          29m
 (we need to mention capabilities for securing application and customer data)
 
 ### 2)Data at Rest Encryption
+#### Encryption of data in Tier 1
 Pravega uses Apache BookKeeper as Tier 1 implementation. Apache Bookkeeper currently does not support encryption of data written to disk.
 
 #### Encryption of data in Tier 2¶
