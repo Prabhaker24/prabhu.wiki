@@ -239,34 +239,34 @@ pravega-pravega-segmentstore-2                1/1       Running   0          29m
 ### 6)Other Data Security Features
 
 # Cryptography
-1)Cryptographic Configuration Options
-2)Certified Cryptographic Modules
-3)Certificate Management
-4)Regulatory Information
+### 1)Cryptographic Configuration Options
+### 2)Certified Cryptographic Modules
+### 3)Certificate Management
+### 4)Regulatory Information
 
 # Auditing and Logging
-1)Logs
-2)Log Management
-3)Log Protection
-4)Logging Format
-5)Alerting
+### 1)Logs
+### 2)Log Management
+### 3)Log Protection
+### 4)Logging Format
+### 5)Alerting
 
-#Physical Security
-1)Physical Interfaces
-2)Physical Security Options
-3)Customer Service Access
-4)Tamper Evidence and Resistance
-5)Statement of Volatility
+# Physical Security
+### 1)Physical Interfaces
+### 2)Physical Security Options
+### 3)Customer Service Access
+### 4)Tamper Evidence and Resistance
+### 5)Statement of Volatility
 
-#Serviceability
-1)Maintenance Aids
-2)Responsible Service Use by Dell
-3)Data Shared with Dell
-4)Security Updates and Patching
-5)Customer Requirements for Updates
+# Serviceability
+### 1)Maintenance Aids
+### 2)Responsible Service Use by Dell
+### 3)Data Shared with Dell
+### 4)Security Updates and Patching
+### 5)Customer Requirements for Updates
 
-#Code/Product Authenticity and Integrity
-1)Code/Product Authenticity and Integrity
-2)Code/Product Verification
+# Code/Product Authenticity and Integrity
+### 1)Code/Product Authenticity and Integrity
+### 2)Code/Product Verification
 
     
