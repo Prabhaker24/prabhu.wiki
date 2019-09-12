@@ -358,33 +358,53 @@ fewer security configuration parameters to configure.
 
 # Cryptography
 ### 1)Cryptographic Configuration Options
+(Describe capabilities and options for using cryptography in the product.)
 ### 2)Certified Cryptographic Modules
+(Describe capabilities for use of FIPS 140-2 validated cryptographic modules and settings)
 ### 3)Certificate Management
+(Describe settings and options for using certificates in the product)
 ### 4)Regulatory Information
+(Provide references to export compliance and other regulatory information customers should be aware of)
 
 # Auditing and Logging
 ### 1)Logs
+(Describe log location(s) and usage)
 ### 2)Log Management
+(Describe options for managing logs in the system.)
 ### 3)Log Protection
+(Describe capabilities for securing security-sensitive log contents)
 ### 4)Logging Format
+(Describe the format of logs, including timestamp formats, special labels or indicators, and other details customers will need to properly understand security logs.)
 ### 5)Alerting
+(Describe features and options for generating alerts)
 
 # Physical Security
 ### 1)Physical Interfaces
+(Describe physical ports and interfaces)
 ### 2)Physical Security Options
+(Describe physical security controls in place or that can be applied by customers)
 ### 3)Customer Service Access
+(Describe necessary access to physical devices restricted for service use vs customer use)
 ### 4)Tamper Evidence and Resistance
+(Describe mechanisms in place or that can be applied by customers to protect access to the product physically)
 ### 5)Statement of Volatility
+(Provide a reference to or copy of any Statements of Volatility)
 
 # Serviceability
 ### 1)Maintenance Aids
+(Describe accounts, tools, and other functionality intended as “Maintenance Aids")
 ### 2)Responsible Service Use by Dell
+(Describe expectations around service access by Dell)
 ### 3)Data Shared with Dell
+(Identify the types of information transmitted to Dell via a ‘call home’ or serviceability tool that is part of the Dell product)
 ### 4)Security Updates and Patching
+(Describe the security patching and update policy and behavior and settings that relate to this functionality (if available))
 ### 5)Customer Requirements for Updates
+(Describe actions customers must take with respect to security updates)
 
 # Code/Product Authenticity and Integrity
 ### 1)Code/Product Authenticity and Integrity
+(Identify how the authenticity and integrity of the distributed product and/or its code (software and firmware) is maintained)
 ### 2)Code/Product Verification
-
+(Describe how a customer can verify the authentication and integrity of the distributed product)
     
