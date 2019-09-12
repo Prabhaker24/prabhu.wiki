@@ -235,11 +235,13 @@ pravega-pravega-segmentstore-2                1/1       Running   0          29m
 
 # Data Security
 ### 1)Data Storage Security Settings
-(
+(we need to mention capabilities for securing application and customer data)
 ### 2)Data at Rest Encryption
-(
+(we need to mention capabilities for data-at-rest encryption)
 ### 3)Data in Flight Encryption
+(we need to mention capabilities for data-in-flight encryption) 
 ### 4)Data Sanitization
+(we need to mention capabilities for securely sanitizing (erasing) customer data)
 ### 5)Data Integrity
 
 Client can communicate with Pravega in a more secure way using TLS. To enable this feature, you will first need to
@@ -352,6 +354,7 @@ fewer security configuration parameters to configure.
 | `singlenode.passwd` | The default password used for internal communication between Segment Store and Controller. | Empty| Auth |
 
 ### 6)Other Data Security Features
+(we need to mention Document other data security features or capabilities, when available)
 
 # Cryptography
 ### 1)Cryptographic Configuration Options
