@@ -115,16 +115,16 @@ Note that Pravega operator uses `/etc/auth-passwd-volume` as the mounting direct
 
 # Authorization
 ## General authorization settings 
-### 1)Configuring Authorization Rules
-(Describe how to configure authorization for users or processes)
-### 2)Default Authorizations
-(Default account privilege assignments)
-### 3)External Authorization Associations
-(How to connect authorization to LDAP or AD-based subjects)
-### 4)Entitlement Export
-(Describe how a user would generate a report of authorizations)
-### 5)Actions Not Requiring Authorization
-(Describe actions which may be allowed without explicit authorization
+Pravega will implement a pluggable authorization model. The authorization kicks in only with interactions with the controller through GRPC or REST. Once the request is authorized, controller generates a token. This token will be presented to the SegmentStore. Once the token is validated, SegmentStore will assume that the interactions have already been approved by the controller. The authorizer model returns whether the user is authorized as well as a string which represents the user identity.  Advantages: This will mean that we do not have authorization happening twice, once with the controller and then with segmentstore. This will also take the authorization part away from the performance critical path.
+
+### a. Token format
+Token is used to share authorization information between Pravega controller and SegmentStore. The token follows the JWT (JSON Web Token) format closely. https://tools.ietf.org/html/rfc7519 It is signed by a symmetric key shared between controller and SegmentStore. More details about how JWT tokens are signed can be found here: https://tools.ietf.org/html/rfc7515. A token consists of the resource identifier. SegmentStore has the responsibility of validating the token. It also converts the token from controller primitives (stream/scope) to SegmentStore primitives (segments). SegmentStore validates signature of this token, validates that the resource id requested matches the one specified in the token, validates the lifetime of the token and if it matches, performs the given operation.
+
+### b. Why JWT
+Jason Web Token format and implementation gives an efficient way of signing and encrypting claim based tokens. This is a widely used format and has advanced features in-built like token expiry etc which will be useful in the context of Pravega. Please refer to JWT specs for more details.
+
+### c. Token lifetime and revocation
+Tokens are short lived. Controller controls their lifetime using the 'exp' claim. https://tools.ietf.org/html/rfc7519#section-4.1.4. The expiration time is checked before start of a given SegmentStore operation. In case an expired token is observed, SegmentStore returns appropriate error to the client. The client can interact with controller and receive a new token after controller reauthenticates it.
 
 ## Role-Based Access Control (RBAC) 
 ## Setting up RBAC for Pravega operator
@@ -227,13 +227,21 @@ pravega-pravega-segmentstore-2                1/1       Running   0          29m
 ```
 # Network security
 ### 1)Network Exposure
+(we need to mention the ports and protocols in use and default execution mode)
 ### 2)Communication Security Settings
+(we need to mention Configuration options to enable endpoint validation)
 ### 3)Firewall Settings
+(we need to mention How to configure or verify the functionality of the product’s firewall)
 
 # Data Security
-### 1)Data at Rest Encryption
-### 2)Data in Flight Encryption
-### 3)Data Integrity
+### 1)Data Storage Security Settings
+(
+### 2)Data at Rest Encryption
+(
+### 3)Data in Flight Encryption
+### 4)Data Sanitization
+### 5)Data Integrity
+
 Client can communicate with Pravega in a more secure way using TLS. To enable this feature, you will first need to
 create secrets for Controller and Segment Store to make the relevant, sensible files available to the backend pods.
 
@@ -343,9 +351,6 @@ fewer security configuration parameters to configure.
 | `singlenode.userName` | The default username used for internal communication between Segment Store and Controller. | Empty| Auth |
 | `singlenode.passwd` | The default password used for internal communication between Segment Store and Controller. | Empty| Auth |
 
-
-### 4)Data Sanitization
-### 5)Data Storage Security Settings
 ### 6)Other Data Security Features
 
 # Cryptography
