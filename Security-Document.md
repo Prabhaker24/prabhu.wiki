@@ -234,6 +234,116 @@ pravega-pravega-segmentstore-2                1/1       Running   0          29m
 ### 1)Data at Rest Encryption
 ### 2)Data in Flight Encryption
 ### 3)Data Integrity
+Client can communicate with Pravega in a more secure way using TLS. To enable this feature, you will first need to
+create secrets for Controller and Segment Store to make the relevant, sensible files available to the backend pods.
+
+```
+$ kubectl create secret generic controller-tls \
+  --from-file=./controller01.pem \
+  --from-file=./ca-cert \
+  --from-file=./controller01.key.pem \
+  --from-file=./controller01.jks \
+  --from-file=./password
+```
+
+```
+$ kubectl create secret generic segmentstore-tls \
+  --from-file=./segmentstore01.pem \
+  --from-file=./ca-cert \
+  --from-file=./segmentstore01.key.pem
+```
+
+Then specify the secret names in the `tls` block and the TLS parameters in the `options` block.
+
+```
+apiVersion: "pravega.pravega.io/v1alpha1"
+kind: "PravegaCluster"
+metadata:
+  name: "example"
+spec:
+  tls:
+    static:
+      controllerSecret: "controller-tls"
+      segmentStoreSecret: "segmentstore-tls"
+...
+  pravega:
+    options:
+      controller.auth.tlsEnabled: "true"
+      controller.auth.tlsCertFile: "/etc/secret-volume/controller01.pem"
+      controller.auth.tlsKeyFile: "/etc/secret-volume/controller01.key.pem"
+      pravegaservice.enableTls: "true"
+      pravegaservice.certFile: "/etc/secret-volume/segmentStore01.pem"
+      pravegaservice.keyFile: "/etc/secret-volume/segmentStore01.key.pem"
+...
+```
+
+Note that Pravega operator uses `/etc/secret-volume` as the mounting directory for secrets.
+
+For more security configurations, check [here](https://github.com/pravega/pravega/blob/master/documentation/src/docs/security/pravega-security-configurations.md).
+
+## Security Configuration Parameters in Distributed Mode
+
+In the distributed mode, Controllers and Segment Stores are configured individually. The following sub-sections describe
+their Transport Layer Security (TLS) and auth (short for authentication and authorization) parameters.
+
+
+### Segment Store
+
+|Parameter|Description|Default Value|Feature|
+|---------|-------|-------------|------------|
+| `pravegaservice.enableTls` | Whether to enable TLS for client-server communications. | False | TLS |
+| `pravegaservice.certFile` | Path of the X.509 PEM-encoded server certificate file for the service. | Empty | TLS |
+| `pravegaservice.keyFile` | Path of the PEM-encoded private key file for the service. | Empty | TLS |
+| `pravegaservice.secureZK` | Whether to enable TLS for communication with Apache Zookeeper. | False | TLS |
+| `pravegaservice.zkTrustStore` | Path of the truststore file in `.jks` format for TLS connections with Apache Zookeeer. | Empty | TLS |
+| `pravegaservice.zkTrustStorePasswordPath` | Path of the file containing the password of the truststore used for TLS connections with Apache Zookeeper. | Empty | TLS |
+| `autoScale.tlsEnabled` | Whether to enable TLS for internal communication with the Controllers. | False | TLS |
+| `autoScale.tlsCertFile` | Path of the PEM-encoded X.509 certificate file used for TLS connections with the Controllers. | Empty | TLS |
+| `autoScale.validateHostName` | Whether to enable hostname verification for TLS connections with the Controllers. | True | TLS |
+| `autoScale.authEnabled` | Whether to enable authentication and authorization for internal communications with the Controllers. | False | Auth |
+| `autoScale.tokenSigningKey` | The key used for signing the delegation tokens. | Empty | Auth |
+| `bookkeeper.tlsEnabled` | Whether to enable TLS for communication with Apache Bookkeeper. | False | TLS |
+| `bookkeeper.tlsTrustStorePath` | Path of the truststore file in `.jks` format for TLS connections with Apache Bookkeeper. | Empty | TLS |
+
+
+### Controller
+
+|Parameter|Details|Default Value|Feature|
+|---------|-------|-------------|-------|
+| `controller.auth.tlsEnabled` | Whether to enable TLS for client-server communication. | False | TLS |
+| `controller.auth.tlsCertFile` | Path of the X.509 PEM-encoded server certificate file for the service. | Empty | TLS |
+| `controller.auth.tlsKeyFile` | Path of the PEM-encoded private key file for the service. | Empty | TLS |
+| `controller.auth.tlsTrustStore` | Path of the PEM-encoded truststore file for TLS connections with Segment Stores. | Empty | TLS |
+| `controller.rest.tlsKeyStoreFile` | Path of the keystore file in `.jks` for the REST interface. | Empty | TLS |
+| `controller.rest.tlsKeyStorePasswordFile` | Path of the file containing the keystore password for the REST interface. | Empty | TLS |
+| `controller.zk.secureConnection` | Whether to enable TLS for communication with Apache Zookeeper| False | TLS |
+| `controller.zk.tlsTrustStoreFile` | Path of the truststore file in `.jks` format for TLS connections with Apache Zookeeer. | Empty | TLS |
+| `controller.zk.tlsTrustStorePasswordFile` | Path of the file containing the password of the truststore used for TLS connections with Apache Zookeeper. | Empty | TLS |
+| `controller.auth.enabled` | Whether to enable authentication and authorization for clients. | False | Auth |
+| `controller.auth.userPasswordFile` | Path of the file containing user credentials and ACLs, for the PasswordAuthHandler.| Empty | Auth |
+| `controller.auth.tokenSigningKey` | Key used to sign the delegation tokens for Segment Stores. | Empty | Auth |
+
+
+## Security Configurations in Standalone Mode
+
+For ease of use, Pravega standalone mode abstracts away some of the configuration parameters of distributed mode. As a result, it has
+fewer security configuration parameters to configure.
+
+
+|Parameter|Details|Default Value|Feature|
+|---------|-------|-------------|-------|
+| `singlenode.enableTls` | Whether to enable TLS for client-server communications. | False | TLS |
+| `singlenode.certFile` | Path of the X.509 PEM-encoded server certificate file for the server. |Empty| TLS |
+| `singlenode.keyFile` | Path of the PEM-encoded private key file for the service. | Empty | TLS |
+| `singlenode.keyStoreJKS` | Path of the keystore file in `.jks` for the REST interface. | Empty | TLS |
+| `singlenode.keyStoreJKSPasswordFile` |Path of the file containing the keystore password for the REST interface. | Empty | TLS |
+| `singlenode.trustStoreJKS` | Path of the truststore file for internal TLS connections. | Empty | TLS |
+| `singlenode.enableAuth` | Whether to enable authentication and authorization for clients. |False| Auth |
+| `singlenode.passwdFile` | Path of the file containing user credentials and ACLs, for the PasswordAuthHandler. |Empty| Auth |
+| `singlenode.userName` | The default username used for internal communication between Segment Store and Controller. | Empty| Auth |
+| `singlenode.passwd` | The default password used for internal communication between Segment Store and Controller. | Empty| Auth |
+
+
 ### 4)Data Sanitization
 ### 5)Data Storage Security Settings
 ### 6)Other Data Security Features
