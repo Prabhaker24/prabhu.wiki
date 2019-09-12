@@ -236,8 +236,18 @@ pravega-pravega-segmentstore-2                1/1       Running   0          29m
 # Data Security
 ### 1)Data Storage Security Settings
 (we need to mention capabilities for securing application and customer data)
+
 ### 2)Data at Rest Encryption
-(we need to mention capabilities for data-at-rest encryption)
+Pravega uses Apache BookKeeper as Tier 1 implementation. Apache Bookkeeper currently does not support encryption of data written to disk.
+
+#### Encryption of data in Tier 2¶
+Pravega can work with different storage options for Tier 2. To use any specific storage option, it is necessary to implement a storage interface. We currently have the following options implemented:
+HDFS
+Extended S3
+File system (NFS).
+
+Pravega does not encrypt data before storing it in Tier 2. Consequently, Tier 2 encryption is only an option in the case the storage system provides it natively, and as such, needs to be configured directly in the storage system, not via Pravega.
+
 ### 3)Data in Flight Encryption
 (we need to mention capabilities for data-in-flight encryption) 
 ### 4)Data Sanitization
