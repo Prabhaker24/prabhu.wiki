@@ -250,7 +250,8 @@ File system (NFS).
 Pravega does not encrypt data before storing it in Tier 2. Consequently, Tier 2 encryption is only an option in the case the storage system provides it natively, and as such, needs to be configured directly in the storage system, not via Pravega.
 
 ### 3)Data in Flight Encryption
-(we need to mention capabilities for data-in-flight encryption) 
+Pravega ensures that all the data in flight can be passed by applying encryption. The different channels present in data integrity section can be configured with TLS and encryption can be enabled for them.
+ 
 ### 4)Data Sanitization
 (we need to mention capabilities for securely sanitizing (erasing) customer data)
 ### 5)Data Integrity
